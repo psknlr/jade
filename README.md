@@ -18,7 +18,7 @@ This keepsake opens with a transparent Cycles render. Drag the castle to switch 
 
 GitHub Pages serves the static files in `docs/` on the main branch. All assets are served from the same origin, including the Meshopt-compressed GLB, local fonts and bundled viewer. There are no analytics or third-party runtime requests. The published website and its repository are public.
 
-Run `python3 -m http.server 8080 --directory docs` from the repository root. The compiled viewer is included. After editing `src/orbit.js`, run `npm install` and `npm run build`. To change the note or greeting, edit `docs/index.html`. Layout and sky effects live in `docs/night.css` and `docs/sky.js`.
+Run `python3 -m http.server 8080 --directory docs` from the repository root. The compiled viewer is included. After editing `src/orbit.js`, run `npm install` and `npm run build`. To change the note or greeting, edit `src/template.html` and run `node src/inline.mjs`. Layout and sky effects live in `docs/night.css` and `docs/sky.js`. Run the same inlining step after changing them.
 
 ## Sculpture
 

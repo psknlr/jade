@@ -225,7 +225,7 @@
     const box = sky.getBoundingClientRect();
     w = Math.max(1, Math.round(box.width || innerWidth));
     h = Math.max(1, Math.round(box.height || innerHeight));
-    mobile = w < 800 && h > w;
+    mobile = w <= 1.1 * h;
     water = mobile ? .78 : .77;
     const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2550000 / (w * h)));
     sky.width = Math.ceil(w * dpr);

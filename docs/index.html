@@ -11,9 +11,111 @@
   <link rel="preload" href="./fonts/script.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="./jewel.webp">
-  <link rel="stylesheet" href="./night.css">
-  <script defer src="./sky.js"></script>
-  <script defer src="./letter.js"></script>
+  <style>
+@font-face{font-family:Vows;src:url(fonts/script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Yu;src:url(fonts/bao.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poem;src:url(fonts/roman.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Poem;src:url(fonts/italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--pearls:#fff5e7;--gold:#facf98;--edge:clamp(24px,4.4vw,104px);--gutter:clamp(20px,4vh,68px);--ink:#10102c;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body,h1,h2,p,button{margin:0}body{background:#060619;color:var(--pearls);font:500 18px/1.3 Poem,Georgia,serif;overflow-x:hidden}
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,#stage:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+svg{display:block;flex-shrink:0}svg:not([class]){width:1.2em;height:1.2em}.symbols{display:none}
+#night{--unit:min(1vw,1.61svh);position:relative;isolation:isolate;overflow:hidden;width:100%;height:100vh;height:100svh;min-height:480px}
+.landscape,#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.landscape{background:linear-gradient(0deg,rgba(5,7,28,.59),transparent 20%),linear-gradient(95deg,#06072352 5%,transparent 65%),url(midnight.webp) 71% 88%/cover no-repeat;transform-origin:top;transform:scaleY(.92)}
+.landscape:after{content:"";position:absolute;inset:auto 0 -9% 0;height:18%;background:linear-gradient(transparent,#070819 77%)}
+#sky{z-index:-2;position:fixed}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;color:var(--gold);z-index:3}
+header{top:max(var(--gutter),env(safe-area-inset-top))}footer{bottom:calc(var(--gutter) + var(--safe));pointer-events:none}
+.year{display:flex;align-items:center;gap:13px;font-size:clamp(19px,1.54vw,26px);letter-spacing:.125em;font-variant-numeric:lining-nums;color:#ffe4bc}
+.year svg{width:39px;height:34px;color:var(--gold);filter:drop-shadow(0 0 6px #fcc06c58)}
+footer time{font:500 clamp(12px,1vw,16px) Poem,Georgia,serif;color:#f5ded0;text-transform:uppercase;letter-spacing:.21em;line-height:30px}
+.top-actions{display:flex;gap:12px}
+.round{height:44px;width:44px;border:1px solid #f7d9ac65;border-radius:50%;background:#140f2f77;box-shadow:inset 0 0 17px #fff6cd08;transition:background .24s,color .24s}
+.round svg{height:22px;width:22px}
+#motion svg{width:20px;height:20px}
+#motion path,.tool path,#close path,.gold path:not([fill]),.gold rect{stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#motion path{stroke-width:1.85}
+.play,.paused .pause,.shrink,.enlarged .expand{display:none}.paused .play,.enlarged .shrink{display:block}
+.greeting{width:48%;position:absolute;left:3.3%;top:48.9%;transform:translateY(-50%);text-align:center;z-index:1}
+.to,.flourish{display:flex;align-items:center;justify-content:center;color:var(--gold);gap:clamp(12px,1.38vw,25px)}
+.to{font:400 clamp(31px,3.42rem,calc(3.72 * var(--unit)))/1 Vows,Poem,cursive;margin-bottom:calc(2.25 * var(--unit));text-shadow:0 2px 20px #f0aa7355}
+.to>span{white-space:nowrap}
+.bao{display:inline-block;vertical-align:8%;font:400 .70em Yu,serif;letter-spacing:.035em;margin-left:.1em}
+.to i,.flourish i{width:calc(4.35 * var(--unit));height:1px;background:linear-gradient(90deg,transparent,#ecc389a1);position:relative}
+.to i:last-child,.flourish i:last-child{transform:rotate(180deg)}
+.to i:after{content:'';position:absolute;right:0;top:-2px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+h1{font-weight:500;white-space:nowrap;line-height:.99;letter-spacing:-.045em;text-shadow:0 0 40px #facee44a}
+h1>span{display:block;font-size:calc(6.65 * var(--unit));letter-spacing:-.035em}
+h1 em{display:block;font:400 calc(7.54 * var(--unit))/1.21 Vows,Poem,serif;letter-spacing:0;color:#ffe0ac;margin:.065em -.23em -.19em;padding:.03em .11em .2em;background:linear-gradient(#ffefd2 20%,#f4bd82 59%,#fff2d9 72%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 17px #ffab5d33)}
+.flourish{margin:calc(1.22 * var(--unit)) auto calc(1.45 * var(--unit));gap:9px}
+.flourish i{width:calc(7.75 * var(--unit))}.flourish svg{width:16px;height:16px;filter:drop-shadow(0 0 5px #ffad69)}
+.verse{font:italic 500 clamp(18px,calc(1.88 * var(--unit)),32px)/1.29 Poem,Georgia,serif;color:#fff0ee;letter-spacing:.007em;text-shadow:0 2px 7px #040522}
+.gold{position:relative;gap:12px;border-radius:48px;padding:.8em 1.65em;font-size:clamp(17px,calc(1.42 * var(--unit)),25px);font-weight:500;min-height:48px;letter-spacing:.02em;color:#241527;background:linear-gradient(112deg,#eabe88 0%,#ffe7c5 46%,#f4c896 96%);box-shadow:inset 0 0 0 1px #ffe7bd,0 0 26px #eec3a026,0 6px 27px #06041a61;transition:transform .22s,box-shadow .22s}
+.gold svg{width:1.1em;height:1.05em}
+#read{margin-top:calc(2.58 * var(--unit))}
+@media(hover:hover){.gold:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #ffefd6,0 0 34px #e3b07567}.round:hover,.tool:hover{color:white;background:#6c518948}}
+.display{position:absolute;inset:0;pointer-events:none;--x:72%;--y:47.6%;--h:min(82svh,60vw);--w:calc(var(--h) * .8)}
+#stage,.mirror,.pool{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%)}
+#stage{z-index:2;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;outline-offset:0;-webkit-touch-callout:none}
+#stage:active{cursor:grabbing}#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:opacity .29s}
+#stage img{pointer-events:none;filter:drop-shadow(0 0 24px #ffc8e628)}
+#model{opacity:0}#stage.live #model{opacity:1}#stage.live img{opacity:0}
+.pool{width:calc(var(--w)*1.15);height:calc(var(--h)*.125);border-radius:50%;top:calc(var(--y) + var(--h)*.404);background:radial-gradient(ellipse,#030314e8 22%,#120c2eb0 48%,#ffd8ae33 55%,transparent 68%);filter:blur(4px)}
+.mirror{top:calc(var(--y) + var(--h)*.44);background:url(jewel.webp) center / contain no-repeat;transform-origin:top;transform:translateX(-50%) scaleY(-.59) translateY(-97%);opacity:.23;filter:blur(3px);mask-image:linear-gradient(0deg,#000 2%,transparent 31%)}
+.tools{display:flex;align-items:center;position:absolute;z-index:4;left:var(--x);transform:translateX(-50%);bottom:max(20px,calc(4.7svh + var(--safe)));padding:0 8px;border:1px solid #eed6b344;border-radius:99px;background:#080925ad;backdrop-filter:blur(8px);color:#ffebd9;pointer-events:auto;white-space:nowrap}
+.tool{height:44px;min-width:41px;border-radius:36px;gap:9px;font-size:16px;line-height:1}
+.tool svg{width:17px;height:17px;color:#ffe0b1}
+#spin{padding:0 12px 0 8px}
+#spin svg{width:26px;height:20px}
+.divider{width:1px;height:16px;background:#f0d4b64f;margin:0 4px}
+.enlarged .greeting,.enlarged header,.enlarged footer{visibility:hidden}
+.enlarged .display{--x:50%;--y:45%;--h:min(87svh,122vw)}
+.enlarged .display:before{content:'';position:absolute;inset:0;background:#09071d66}
+.enlarged .tools{bottom:calc(2.9svh + var(--safe))}
+dialog{padding:0;background:transparent;border:0;max-width:min(92vw,542px);max-height:92svh;overflow:auto;border-radius:7px;color:#352438;overscroll-behavior:contain}
+dialog[open]{animation:unfold .4s ease-out}
+dialog::backdrop{background:rgba(5,4,24,.71);backdrop-filter:blur(9px)}
+@keyframes unfold{from{opacity:.05;transform:translateY(15px) scale(.98)}}
+article{position:relative;padding:clamp(31px,4.4svh,48px) clamp(32px,5.8vw,62px);text-align:left;background:radial-gradient(ellipse at 45% 31%,#fffdf8 22%,#fff0e1 75%,#f5d6b8);box-shadow:inset 0 0 25px #be7b432e}
+article:before{content:'';position:absolute;inset:11px;border:1px solid #a465339c;outline:1px solid #bc884c57;outline-offset:4px;pointer-events:none}
+.seal{width:63px;height:49px;margin:0 auto 15px;color:#a06135}
+#close{position:absolute;top:19px;right:18px;width:44px;height:44px;color:#593a3a;z-index:3}
+#close svg{width:21px;height:21px}
+h2,.sign{font:400 clamp(38px,5.6svh,52px)/1.21 Vows,serif;color:#7b3e36}
+article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
+.sign{font-size:clamp(29px,4svh,37px);margin:24px 0;text-align:center}
+#wish{display:flex;margin:0 auto;background:#2c1f40;color:#ffe2b2;box-shadow:none;font-size:18px}
+@media(max-aspect-ratio:11/10){
+  #night{--unit:min(1vw,.555svh);min-height:610px}
+  .landscape{background-position:69% 82%}
+  .display{--x:50%;--y:57.7%;--h:min(49svh,98vw)}
+  .greeting{top:10.2%;left:0;transform:none;width:100%;height:90%;pointer-events:none}
+  .greeting button{pointer-events:auto}
+  .to{font-size:clamp(26px,calc(6.35 * var(--unit)),44px);margin-bottom:.32em}
+  .to i{width:9vw}
+  h1>span{font-size:calc(10.9 * var(--unit))}
+  h1 em{font-size:calc(14.05 * var(--unit));margin-top:.01em}
+  header{top:max(2.35svh,env(safe-area-inset-top));left:5.5vw;right:5.5vw}
+  .year{gap:8px;font-size:16px}
+  .year svg{width:31px;height:27px}
+  .round{width:39px;height:39px}
+  .top-actions{gap:8px}
+  .flourish,.verse,footer{display:none}
+  #read{margin-top:0;position:absolute;bottom:max(3.8%,calc(var(--safe) + 2%));left:50%;transform:translateX(-50%);font-size:clamp(18px,4vw,24px);padding:.73em 1.52em;white-space:nowrap}
+  .tools{bottom:auto;top:81.7%;background:#07091f61;backdrop-filter:none;border:0}
+  .tool{height:42px}
+  .enlarged .display{--y:45%;--h:min(86svh,121vw)}
+  .enlarged .tools{top:auto;bottom:calc(6% + var(--safe))}
+}
+@media(max-aspect-ratio:11/10) and (max-height:746px){.greeting{top:10.5%}.display{--y:56.3%;--h:45.7svh}.tools{top:78.6%}#night{--unit:min(1vw,.535svh)}#read{bottom:calc(3.6% + var(--safe));min-height:44px}.to{font-size:25px}.tool{height:38px}}
+@media(min-aspect-ratio:11/10) and (max-height:650px){#night{min-height:384px}header{top:13px}footer{bottom:13px}.to{font-size:calc(4.8 * var(--unit));margin-bottom:.46em}.tools{bottom:2.3%;padding:0 5px}.tool{height:37px}.display{--y:45%}.verse{font-size:17px}.gold{min-height:42px;padding:.55em 1.3em}.round{height:38px;width:38px}}
+@media(max-height:450px) and (orientation:landscape){.verse,.flourish,footer{display:none}.display{--h:78svh}.greeting{top:51%}#read{margin-top:4svh}.tools{font-size:14px}.tool{height:35px;min-width:34px}.year{font-size:16px}#spin{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
   <script type="module" src="./orbit.js"></script>
 </head>
 <body>
@@ -89,5 +191,340 @@
     </article>
   </dialog>
   <noscript>Our first New Year’s Eve together. Happy New Year, my love.</noscript>
+<script>
+/* Midnight over water. All geometry is in CSS pixels; the canvas stays transparent. */
+(() => {
+  'use strict';
+  const sky = document.getElementById('sky');
+  const ctx = sky?.getContext('2d', { alpha: true });
+  if (!ctx) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const TAU = Math.PI * 2;
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const smooth = n => (n = clamp(n), n * n * (3 - 2 * n));
+  function random(seed) {
+    let state = seed >>> 0;
+    return () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296);
+  }
+  const surface = (width, height = width) => {
+    const c = document.createElement('canvas');
+    c.width = width;
+    c.height = height;
+    return c;
+  };
+  // A few precomputed optical glints are shared by all the sparks.
+  function palette(trail, body, tip) {
+    const glow = surface(96), g = glow.getContext('2d');
+    const light = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    for (const [stop, color] of [[0, tip], [.07, body + 'ed'], [.22, trail + '71'],
+                                 [.48, trail + '23'], [1, trail + '00']]) {
+      light.addColorStop(stop, color);
+    }
+    g.fillStyle = light;
+    g.fillRect(0, 0, 96, 96);
+    const star = surface(96), s = star.getContext('2d');
+    s.drawImage(glow, 0, 0);
+    s.translate(48, 48);
+    s.fillStyle = tip;
+    for (let i = 0; i < 4; i++) {
+      s.beginPath();
+      s.moveTo(-3.8, 0);
+      s.quadraticCurveTo(-.7, -5, 0, i % 2 ? -29 : -46);
+      s.quadraticCurveTo(.7, -5, 3.8, 0);
+      s.fill();
+      s.rotate(Math.PI / 2);
+    }
+    return { trail, body, tip, glow, star };
+  }
+  const gold = palette('#ffad59', '#ffce83', '#fff8d9');
+  const pink = palette('#ff669c', '#ffadc6', '#ffe5e9');
+  const lilac = palette('#ad78ff', '#dec2ff', '#fcf2ff');
+  const ice = palette('#6ab7ff', '#aee3ff', '#f5ffff');
+  const themes = [[gold, pink], [lilac, pink], [pink, gold], [gold, ice], [lilac, ice]];
+  const background = surface(1);
+  const points = [], cinders = [], shells = [];
+  let w = 0, h = 0, mobile = false, water = .77;
+  let running = !reduced.matches, raf = 0, last = 0, t = 0, next = 2.05, serial = 0;
+  let finaleUntil = -1;
+  const glint = (texture, x, y, r, alpha) => {
+    if (alpha <= .002 || r < .25) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    ctx.drawImage(texture, x - r, y - r, 2 * r, 2 * r);
+  };
+
+  function starlight() {
+    const rand = random(317);
+    background.width = sky.width;
+    background.height = sky.height;
+    const b = background.getContext('2d');
+    b.scale(sky.width / w, sky.height / h);
+    points.length = cinders.length = 0;
+    const n = Math.min(1050, 120 + Math.floor(w * h / 1510));
+    for (let i = 0; i < n; i++) {
+      const x = rand() * w, y = rand() * h * water;
+      const quiet = mobile ? y < .31 * h : (x < .47 * w && y > .15 * h);
+      const p = [lilac, ice, gold, gold][i % 4];
+      const r = .22 + .8 * rand() ** 4;
+      const a = (.23 + .63 * rand()) * (quiet ? .51 : 1) * (1 - .55 * y / h);
+      b.globalAlpha = a;
+      b.fillStyle = p.tip;
+      b.beginPath();
+      b.arc(x, y, r, 0, TAU);
+      b.fill();
+      if (i % 9 === 0) {
+        points.push({x, y, a, phase: rand() * TAU, speed: .56 + rand() * 1.3,
+          image: !quiet && i % 36 === 0 ? p.star : p.glow, r: (quiet ? 2.2 : 3.7) + r * 5.5});
+      }
+    }
+    for (let k = 0; k < (mobile ? 18 : 34); k++) {
+      cinders.push({x: rand(), y: rand(), wind: rand() * TAU,
+        speed: .009 + rand() * .012, r: 1.4 + 3.3 * rand()});
+    }
+  }
+
+  // Project three concentric shells. The outermost breaks into slow golden willow tips.
+  function shell(at, side, variant, colors, scale = 1) {
+    const rand = random(62479 + ++serial * 173);
+    const petals = [], ripples = [];
+    const n = Math.floor((mobile ? 62 : 98) * Math.sqrt(scale));
+    for (let i = 0; i < n; i++) {
+      const angle = (i * .61803398875 + rand() * .009) * TAU;
+      const ring = i % 8;
+      const distance = ring < 4 ? .86 + .17 * rand() : ring < 7 ?
+        .48 + .365 * rand() : .16 + .34 * rand();
+      const life = 2.68 + .89 * rand() - (1 - distance) * .69;
+      petals.push({
+        dx: Math.cos(angle) * distance, dy: Math.sin(angle) * distance * .97,
+        curl: (rand() - .5) * .145, speed: 2.7 + rand() * 1.16,
+        color: colors[ring === 7 || rand() < .104 ? 1 : 0],
+        life, seed: rand() * TAU, bright: .55 + rand() * .45,
+        drop: .26 + rand() * .265, width: .45 + .5 * rand()
+      });
+    }
+    for (let i = 0; i < 31; i++) {
+      const q = (i + rand()) / 31;
+      ripples.push({q, drift: (rand() - .5) * .48, size: .024 + rand() * .119,
+        phase: rand() * TAU});
+    }
+    shells.push({at, side, variant, colors, scale, petals, ripples,
+      phase: rand() * TAU, lean: (rand() - .5) * .26});
+  }
+  function paintShell(s) {
+    const age = t - s.at;
+    if (age < -.74 || age > 3.65) return;
+    const [p] = s.colors;
+    const left = s.side < 0;
+    const sites = mobile ?
+      [[.164, .394, .831, .444], [.233, .468, .852, .367], [.119, .549, .877, .551]] :
+      [[.528, .242, .89, .336], [.56, .392, .839, .192], [.478, .142, .935, .502]];
+    const [x1, y1, x2, y2] = sites[s.variant];
+    const cx = w * (left ? x1 : x2), cy = h * (left ? y1 : y2);
+    const r = s.scale * (mobile ? Math.min(w * .155, h * .087) : Math.min(w * .09, h * .158));
+    const drift = r * .023 * age;
+    if (age < 0) {
+      const progress = 1 + age / .74;
+      const len = Math.min(2.23 * r, (water * h - cy) * .77);
+      for (let i = 0; i < 17; i++) {
+        const u = progress - .018 * i;
+        if (u < 0) break;
+        const x = cx + r * (1 - u) * (s.lean + .017 * Math.sin(u * 31));
+        const y = cy + len * (1 - u) ** 1.7;
+        glint(p.glow, x, y, i ? 2.3 : 6.5, (1 - i / 17) ** 2 * .62);
+      }
+      return;
+    }
+    const flare = Math.exp(-age * 4);
+    glint(p.glow, cx, cy, r * 1.62, .145 * (1 - smooth((age - 1) / 2.1)));
+    glint(p.glow, cx, cy, r * (.15 + .55 * flare), .055 + .86 * flare);
+    glint(p.star, cx, cy, 11 + 12 * flare, .92 * Math.exp(-age * 2.6));
+
+    for (let i = 0; i < s.petals.length; i++) {
+      const a = s.petals[i], u = age / a.life;
+      if (u >= 1) continue;
+      const alpha = a.bright * (1 - smooth((u - .41) / .59));
+      const plume = 1 - Math.exp(-a.speed * u * 1.72);
+      const x = cx + drift + r * (a.dx * plume + a.curl * u * u);
+      const y = cy + r * (a.dy * plume + a.drop * u * u);
+      const lifetime = Math.min(.15 + .20 * u + (i % 3) * .048, u);
+      const flicker = .71 + .29 * Math.sin(23 * age + a.seed);
+      const bright = alpha * flicker;
+      const color = a.color;
+      // Tapering, gravity-bent trails. Gaps mimic a string of incandescent fragments.
+      let px = x, py = y;
+      ctx.lineWidth = a.width * (mobile ? .84 : 1);
+      for (let j = 1; j <= 7; j++) {
+        const fraction = j / 7;
+        const v = u - fraction * lifetime;
+        const len = 1 - Math.exp(-a.speed * v * 1.72);
+        const tx = cx + drift * (v / (u || 1)) + r * (a.dx * len + a.curl * v * v);
+        const ty = cy + r * (a.dy * len + a.drop * v * v);
+        if (i % 4 !== 1 || j % 3 !== 2) {
+          ctx.strokeStyle = j < 3 ? color.body : color.trail;
+          ctx.globalAlpha = alpha * (.85 - .106 * j) * flicker;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+        }
+        if ((i + j) % 3 === 0) {
+          const k = (1 - fraction) * alpha * (.6 + .4 * Math.cos(age * 16 + j + a.seed));
+          ctx.fillStyle = color.tip;
+          ctx.globalAlpha = k;
+          ctx.fillRect(tx + Math.sin(a.seed + 8 * j) * 1.6, ty + Math.cos(a.seed * j) * 1.5, 1, 1);
+        }
+        px = tx; py = ty;
+      }
+      glint(color.glow, x, y, (mobile ? 3.9 : 5.1) * a.width, bright * .82);
+      const size = (.72 + .84 * bright) * (mobile ? .83 : 1);
+      ctx.fillStyle = color.tip;
+      ctx.globalAlpha = bright;
+      ctx.fillRect(x - size / 2, y - size / 2, size, size);
+      if (i % 11 === 0) glint(color.star, x, y, 8.8, bright ** 3);
+    }
+
+    const shine = .07 + .42 * flare + .25 * (1 - smooth((age - .95) / 2.5));
+    ctx.fillStyle = p.body;
+    for (const wave of s.ripples) {
+      const x = cx + r * (wave.drift + .047 * Math.sin(3 * t + wave.phase));
+      const y = h * (water + .015 + .19 * wave.q ** 1.48);
+      const wide = wave.size * r * (1 + .43 * Math.sin(4 * t + wave.phase));
+      ctx.globalAlpha = shine * (1 - wave.q) * (.59 + .4 * Math.cos(6 * t + wave.phase));
+      ctx.fillRect(x - wide / 2, y, wide, .64 + .44 * wave.q);
+    }
+  }
+
+  function paint() {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(background, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const a of points) {
+      const shine = .5 + .5 * Math.sin(a.phase + t * a.speed);
+      glint(a.image, a.x, a.y, a.r * (.7 + .44 * shine), a.a * shine);
+    }
+    for (const a of cinders) {
+      const q = (a.y + t * a.speed) % 1;
+      const x = a.x * w + 12 * Math.sin(a.wind + t * .33);
+      const y = (.932 - .45 * q) * h;
+      glint(gold.glow, x, y, a.r, .63 * Math.sin(Math.PI * q) ** 2);
+    }
+    for (let i = shells.length - 1; i >= 0; i--) {
+      if (t - shells[i].at > 3.65) shells.splice(i, 1);
+      else paintShell(shells[i]);
+    }
+  }
+
+  function size() {
+    const box = sky.getBoundingClientRect();
+    w = Math.max(1, Math.round(box.width || innerWidth));
+    h = Math.max(1, Math.round(box.height || innerHeight));
+    mobile = w <= 1.1 * h;
+    water = mobile ? .78 : .77;
+    const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2550000 / (w * h)));
+    sky.width = Math.ceil(w * dpr);
+    sky.height = Math.ceil(h * dpr);
+    ctx.setTransform(sky.width / w, 0, 0, sky.height / h, 0, 0);
+    ctx.lineCap = 'round';
+    starlight();
+    paint();
+  }
+
+  let cycle = 0;
+  function frame(now) {
+    raf = 0;
+    if (!running || document.hidden) return;
+    if (!last || now - last >= 1000 / 33) {
+      if (last) t += Math.min(.1, (now - last) / 1000);
+      last = now;
+      if (t >= next) {
+        const side = cycle % 2 ? 1 : -1;
+        const variant = [1, 1, 0, 2, 2, 0][cycle % 6];
+        shell(t + .74, side, variant, themes[(cycle * 3 + 1) % themes.length],
+              variant === 2 ? .63 : cycle % 3 === 1 ? .895 : 1);
+        next = t + [1.95, 2.32, 1.77, 2.21][cycle % 4];
+        cycle++;
+      }
+      paint();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function restart() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = last = 0;
+    if (running && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  window.setSkyMotion = enabled => {
+    running = !!enabled;
+    restart();
+  };
+  window.celebrate = () => {
+    if (running && t < finaleUntil) return;
+    shells.length = 0;
+    if (!running) {
+      shell(t - .91, -1, 0, themes[0], 1.08);
+      shell(t - .61, 1, 0, themes[1], 1.12);
+      shell(t - .88, 1, 1, themes[0], .66);
+      shell(t - .73, -1, 2, themes[1], .62);
+    } else {
+      const cue = [[-.12,-1,0,0,1.11], [.21,1,0,1,1.06], [.86,1,1,0,.66],
+                   [1.13,-1,2,2,.64], [1.82,1,2,3,.73], [2.18,-1,1,4,1],
+                   [2.64,1,0,0,1], [2.67,-1,0,2,.9]];
+      for (const [delay, side, site, theme, scale] of cue) shell(t + delay, side, site, themes[theme], scale);
+      finaleUntil = t + 4.8;
+    }
+    next = t + 4.8;
+    paint();
+  };
+
+  sky.style.pointerEvents = 'none';
+  size();
+  shell(-1.08, -1, 0, themes[0], 1.02);
+  shell(-.72, 1, 0, themes[1], .97);
+  shell(-1.53, 1, 1, themes[0], .53);
+  paint();
+  addEventListener('resize', size, { passive: true });
+  document.addEventListener('visibilitychange', restart);
+  reduced.addEventListener?.('change', e => window.setSkyMotion(!e.matches));
+  restart();
+})();
+
+(() => {
+  const el = id => document.getElementById(id);
+  const letter=el('letter'), motion=el('motion');
+  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function displayMotion() {
+    document.body.classList.toggle('paused',paused);
+    motion.title=paused?'Resume the sky':'Pause the sky';
+    motion.setAttribute('aria-label',motion.title);
+    window.setSkyMotion?.(!paused);
+  }
+  displayMotion();
+  motion.onclick=()=>{paused=!paused;displayMotion()};
+  el('read').onclick=()=>letter.showModal();
+  el('close').onclick=()=>letter.close();
+  letter.onclick=e=>{if(e.target===letter)letter.close()};
+  function light(){
+    if(paused && !matchMedia('(prefers-reduced-motion: reduce)').matches){paused=false;displayMotion()}
+    window.celebrate?.();
+  }
+  el('wish').onclick=()=>{letter.close();light()};
+  el('fire').onclick=light;
+  const expand=el('enlarge');
+  function enlarge(){
+    const open=document.body.classList.toggle('enlarged');
+    expand.title=open?'Exit expanded view':'Expand castle';
+    expand.setAttribute('aria-label',expand.title);
+    for(const s of ['header','.greeting','footer'])document.querySelector(s).inert=open;
+    window.dispatchEvent(new Event('resize'));
+  }
+  expand.onclick=enlarge;
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!letter.open&&document.body.classList.contains('enlarged'))enlarge()
+  });
+})();
+
+</script>
 </body>
 </html>
