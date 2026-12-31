@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090922">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Our First New Year’s Eve · To Yu宝宝">
+  <meta property="og:description" content="From south to north, a castle full of wishes. A letter from Paris.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jade.impf.ai/">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="description" content="To Yu宝宝 · Our first New Year’s Eve together, beneath a sky full of wishes.">
   <title>Our First New Year’s Eve · To Yu宝宝</title>
@@ -115,8 +120,110 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
 @media(max-height:450px) and (orientation:landscape){.verse,.flourish,footer{display:none}.display{--h:78svh}.greeting{top:51%}#read{margin-top:4svh}.tools{font-size:14px}.tool{height:35px;min-width:34px}.year{font-size:16px}#spin{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+@font-face{font-family:Yu;src:url(fonts/vow0.woff2) format("woff2");font-display:swap;unicode-range:U+3002,U+FF0C}
+@font-face{font-family:Yu;src:url(fonts/vow2.woff2) format("woff2");font-display:swap;unicode-range:U+6D66}
+@font-face{font-family:Yu;src:url(fonts/vow13.woff2) format("woff2");font-display:swap;unicode-range:U+5230,U+5FC3,U+610F,U+76F8}
+@font-face{font-family:Yu;src:url(fonts/vow18.woff2) format("woff2");font-display:swap;unicode-range:U+4ECE,U+5317,U+5357,U+7231}
+@font-face{font-family:Yu;src:url(fonts/vow25.woff2) format("woff2");font-display:swap;unicode-range:U+5B9D,U+6C5F}
+@font-face{font-family:Yu;src:url(fonts/vow47.woff2) format("woff2");font-display:swap;unicode-range:U+6C38}
+@font-face{font-family:Yu;src:url(fonts/vow58.woff2) format("woff2");font-display:swap;unicode-range:U+552F,U+613F}
+@font-face{font-family:Yu;src:url(fonts/vow80.woff2) format("woff2");font-display:swap;unicode-range:U+6052}
+[hidden]{display:none!important}
+.invitation{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.15vw,20px);margin-top:calc(2.4 * var(--unit))}
+.entrance,.invitation #read{position:static;transform:none;white-space:nowrap;padding:.72em 1.22em;min-height:48px;margin:0;font-size:clamp(17px,calc(1.43 * var(--unit)),24px);line-height:1.23}
+.entrance{border:1px solid #efc6929e;border-radius:40px;color:#ffe3b7;background:#1d102db0;gap:9px;box-shadow:0 0 23px #d9808f27;transition:background .22s}
+.entrance:hover{background:#422440}
+.entrance svg,#hall svg:not(#locket svg),#wish svg{width:1.1em;height:1.1em;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.45;fill:none}
+#letter{width:min(92vw,526px)}
+#letter article{padding:clamp(22px,4svh,42px) clamp(26px,5.2vw,54px)}
+#letter article .seal{height:clamp(32px,6svh,55px);margin-bottom:8px}
+#dear{font-size:clamp(34px,5.2svh,46px)}
+.ink{font:400 clamp(22px,min(6.5vw,3.64svh),31px)/1.37 Vows,serif;color:#472033;margin:clamp(10px,2svh,20px) auto;text-wrap:pretty}
+.vows{font:400 clamp(14px,min(4.2vw,2.38svh),21px)/1.6 Yu,KaiTi,serif;text-align:center;color:#924136;white-space:nowrap}
+#letter .sign{font-size:clamp(23px,3.2svh,33px);text-align:right;margin:14px 6px 9px auto;line-height:1.1}
+#letter .sign strong{font:400 1.64em Vows,cursive;margin-right:5px}
+#letter #wish{min-height:44px;padding:.7em 1.35em;font-size:18px}
+@media(max-aspect-ratio:11/10){
+  .invitation{position:absolute;bottom:max(3.8%,calc(var(--safe) + 1.8%));left:0;width:100%;margin:0;gap:2.6vw}
+  .entrance,.invitation #read{padding:.72em 1em;gap:7px;min-height:46px;font-size:clamp(15px,4.58vw,23px)}
+}
+@media(max-width:360px){.entrance,.invitation #read{padding:.72em .81em;gap:.3em;font-size:4.55vw}.ink{font-size:6vw}.vows{font-size:4.1vw}}
+@media(min-aspect-ratio:11/10) and (max-width:850px){.invitation #read,.entrance{font-size:15px;gap:6px;padding:.7em .85em;min-height:40px}}
+@media(min-aspect-ratio:11/10) and (max-width:640px){.invitation svg{display:none}}
+#hall,#room,#veil,#midnight{position:fixed;inset:0}
+#hall{z-index:7;background:#0c0820;isolation:isolate;user-select:none}
+#hall:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#070419a8,transparent 20%,transparent 69%,#090315cf);z-index:-1}
+#room{z-index:-2;touch-action:none;cursor:grab;outline:none;background-position:center;background-size:cover;background-image:linear-gradient(#1309244d,#1309243a),url(midnight.webp)}
+#room:active{cursor:grabbing}
+#room canvas{position:absolute;width:100%;height:100%;inset:0;display:block}
+#halltop,#patrol{position:absolute;z-index:2;left:0;width:100%;text-align:center;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#halltop button,#patrol button{pointer-events:auto}
+#halltop{top:max(3.3svh,calc(env(safe-area-inset-top) + 10px));padding:0 max(4vw,14px)}
+#halltop .round{background:#190d2fbd;border-color:#ffe4b27d}
+#halltop p{font:400 clamp(26px,min(7vw,5svh),59px)/1.1 Vows,serif;color:#ffe8b9;text-shadow:0 2px 5px #080217,0 0 14px #35121b}
+#patrol{bottom:calc(var(--safe) + 3.5svh);flex-direction:column;gap:1.4svh}
+#tips{font-style:italic;font-size:clamp(17px,min(4.6vw,2.6svh),24px);text-shadow:0 1px 4px #080216,0 0 8px #05030c,0 0 18px #090312}
+.stops{display:flex;background:#100a23d9;border:1px solid #fada9987;border-radius:50px;padding:3px;pointer-events:auto;backdrop-filter:blur(10px)}
+.stops button{border-radius:55px;min-height:38px;padding:0 .92em;font-size:clamp(16px,min(4.6vw,2.37svh),22px);color:#ffead6}
+.stops [aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffdca870;background:#e893b24a;color:#fff4d7}
+#approach{min-height:46px;line-height:1;padding:.73em 1.45em;font-size:clamp(18px,min(5vw,2.8svh),23px)}
+#approach svg{fill:#7f2e46!important;stroke:#7f2e46!important;width:.94em}
+#locket{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;color:#fffedc;filter:drop-shadow(0 0 7px #ffc57e);animation:gleam 2.6s ease-in-out infinite}
+#locket:after,#locket:before{content:'';position:absolute;inset:6px;border:1px solid #fff5c3;border-radius:50%;animation:ping 2.6s ease-out infinite}
+#locket:after{animation-delay:.8s}#locket svg{width:19px;height:19px;filter:drop-shadow(0 0 5px #ffb42a)}
+@keyframes gleam{50%{color:#ffe9be;opacity:.6}}
+@keyframes ping{0%{transform:scale(.5);opacity:1}85%,100%{transform:scale(1.9);opacity:0}}
+#veil{z-index:18;background:radial-gradient(ellipse,#ffe1ae 0%,#eaa996 19%,#44284f 49%,#130e30 76%);display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .54s,visibility .54s}
+#veil.show{visibility:visible;opacity:1;pointer-events:auto}
+#veil svg{height:100px;width:130px;color:#773439;fill:none;filter:drop-shadow(0 1px 13px #ffffdb)}
+#stage{transform-origin:50% 76%}
+.finale .display{--x:50%;--y:53%;--h:min(65svh,104vw)}
+.finale .tools,.finale header,.finale .greeting,.finale footer{visibility:hidden}
+.finale #night{height:100dvh;min-height:0}
+#midnight{z-index:6;display:flex;justify-content:center;align-items:end;text-shadow:0 0 18px #e485a7,0 3px 8px #060313}
+#midnight p{font:400 clamp(32px,min(9.2vw,6.8svh),76px)/1.2 Vows,serif;color:#ffe9b4;padding-bottom:max(5svh,var(--safe));animation:fade-in 1.4s ease-out}
+@keyframes fade-in{from{opacity:0}}
+#finish{border-radius:32px;font-size:16px;position:absolute;top:max(18px,env(safe-area-inset-top));right:4vw;color:#ffefdc;background:#1b0e2975;border:1px solid #ffe7c74d;padding:8px 15px}
+#puzzle,#reward{border:1px solid #fcd7a39e;border-radius:24px;width:min(92vw,442px);color:#fff0db;box-shadow:0 17px 70px #060314aa;overscroll-behavior:contain;max-height:94dvh}
+.casket{position:relative;padding:clamp(26px,4svh,40px) clamp(18px,5vw,42px);text-align:center;background:radial-gradient(ellipse at 50% 42%,#472346bd,transparent 68%),linear-gradient(160deg,#231338,#0d0a25 75%);overflow:hidden}
+.casket:before{content:'';pointer-events:none;position:absolute;inset:7px;border-radius:17px;border:1px solid #f1cd953d}
+.casket .dismiss{position:absolute;right:14px;top:14px;border:0;width:38px;height:38px;color:#ffdfb5;font:300 28px/1 Georgia;background:transparent}
+.casket .little{text-transform:uppercase;letter-spacing:.2em;font-size:13px;color:#efceae;margin-bottom:8px}
+.casket h2{color:#ffdead;font-size:clamp(43px,6.2svh,56px);line-height:1.2}
+.casket .seal{margin:0 auto 9px;height:38px;color:#ffdead}
+#clue,#congrats,#giftSlot p,#promise{font:500 clamp(18px,2.3svh,21px)/1.2 Poem,Georgia,serif;max-width:320px;margin:5px auto 0}
+#clue{min-height:2.4em;text-wrap:balance}
+#jewels{display:grid;grid-template-columns:repeat(3,1fr);margin:2.4svh auto .4svh;gap:7px;width:min(100%,39svh,317px);touch-action:none;user-select:none}
+#jewels button{position:relative;border-radius:19%;aspect-ratio:1;border:1px solid #ffe7bf42;background:linear-gradient(140deg,#fff3f326,#f2c3ff09);box-shadow:inset 0 -7px 10px #04062654,inset 0 2px 6px #f7c0ef11,0 3px 9px #12062272;touch-action:none;transition:background .2s,border-color .18s}
+#jewels button[aria-pressed=true],#jewels button.lit{border:1px solid #ffe8ad;box-shadow:0 0 17px #ffba76af,inset 0 0 10px #ffc8767a;background:#9760697a}
+#jewels svg{position:absolute;width:82%;height:82%;pointer-events:none;filter:drop-shadow(0 3px 5px #090011ba)}
+#jewels .lit svg{animation:breathe 1.2s infinite ease-in-out}
+@keyframes breathe{50%{transform:scale(.82)}}
+#help,#home{padding:12px;font-size:17px;color:#ffdbb0;text-decoration:underline;text-underline-offset:4px}
+#promise{padding-top:13px;font-style:italic;color:#f6c6c2;border-top:1px solid #ffebd63b}
+#reward .casket{background:radial-gradient(ellipse at 50% 0%,#842c43,#451634 58%,#1e1029)}
+#giftSlot img{display:block;max-width:100%;width:min(58vw,30svh,238px);height:auto;margin:16px auto 10px;border-radius:10px}
+#giftSlot a{display:inline-block;color:#ffe1b0;font-size:18px;padding:6px}
+#giftSlot p{font-size:17px;color:#fce7d9}#giftSlot small{display:block;margin:9px auto;font:500 15px/1.25 Poem,serif;color:#f6d0c4}
+#replay{display:flex;margin:1.8svh auto 0;font-size:18px;min-height:44px;padding:.56em 1.3em}
+#home{margin-bottom:-8px}
+@media(max-height:530px) and (orientation:landscape){
+ #patrol{flex-direction:row;justify-content:center;bottom:12px;gap:12px}
+ #tips{display:none}#approach{min-height:40px;font-size:15px}.stops button{font-size:15px;min-height:32px}
+ #jewels{width:min(48svh,222px)}.casket{padding:18px 22px}
+ .casket .little{display:none}#puzzle .casket h2{font-size:34px}#clue,#promise{font-size:16px}
+}
+#room.album{background-color:#151029;background-position:center 46%;background-repeat:no-repeat}
+#room.album.near:after{content:'';background:inherit;background-image:url(heart.webp);background-position:center 41%;background-size:contain;position:absolute;inset:0;animation:fade-in .6s}
+#room.album.near:before{content:'';position:absolute;inset:0;backdrop-filter:blur(22px) brightness(.48)}
+#hall:has(.album) #halltop{justify-content:center}
+#hall:has(.album) #outside{position:absolute;left:4vw}
+#hall:has(.album:not(.near)) .stops{display:none}
+@media(min-aspect-ratio:1/1){#room.album.near:after{background-color:transparent;background-size:auto 74%;background-position:center 40%;mask-image:linear-gradient(0deg,transparent 14%,black 25%,black 80%,transparent 90%)}}
+@media(max-aspect-ratio:1/1){#room.album.near:after{background-color:transparent;mask-image:linear-gradient(transparent,black 26%,black 63%,transparent 84%)}}
+
 </style>
-  <script type="module" src="./orbit.js"></script>
+  <script type="module" src="./orbit.js?v=2027.2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -150,10 +257,14 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
       <h1 id="title"><span>Our First</span> <em>New Year’s Eve</em></h1>
       <div class="flourish" aria-hidden="true"><i></i><svg><use href="#spark"/></svg><i></i></div>
       <p class="verse">Of all the places to be at midnight,<br>my favorite is beside you.</p>
-      <button id="read" class="gold">
+      <div class="invitation"><button id="read" class="gold">
         <svg viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="2" width="26" height="18" rx="2"/><path d="m2 4 9 7m6 0 9-7M2 19l8-7m8 0 8 7"/><path fill="currentColor" stroke="none" d="M14 9.4C11.6 6.3 7.3 10.3 14 15C20.7 10.3 16.4 6.3 14 9.4"/></svg>
         Open my letter
       </button>
+      <button id="enter" class="entrance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21V10Q5 5 12 2Q19 5 19 10V21M8 21V10Q8 7 12 5.5Q16 7 16 10V21M12 6V21M9.8 14h.1M14.1 14h.1"/></svg>
+        Enter castle
+      </button></div>
     </section>
     <section class="display" aria-label="Violet jade and ocean glass castle">
       <div class="pool" aria-hidden="true"></div>
@@ -183,12 +294,57 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
       <button id="close" aria-label="Close letter"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
       <svg class="seal" aria-hidden="true"><use href="#butterfly"/></svg>
       <h2 id="dear">To Yu<span class="bao" lang="zh-Hans">宝宝</span>,</h2>
-      <p>I made you a little castle for our first New Year’s Eve. I put a light in every window so you could always find your way back to this night.</p>
-      <p>When the clock strikes twelve, I know I’ll want to look at you first. The fireworks can wait a second.</p>
-      <p>Here’s to more midnights together, and all the ordinary mornings in between.</p>
-      <p class="sign">Happy New Year, my love.</p>
-      <button class="gold" id="wish"><svg><use href="#burst"/></svg>Light the sky</button>
+      <p class="ink">From south to north, our paths crossed.<br>On the banks of the Huangpu River,<br>we fell in love.</p>
+      <p class="ink">As we welcome our first New Year together, I have just one wish.<br>May this love last forever.</p>
+      <p class="vows" lang="zh-Hans">从南到北，浦江相爱，唯愿心意永恒</p>
+      <p class="sign">Yours always,<br><strong>Paris</strong></p>
+      <button class="gold" id="wish"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V10Q6 5 12 3Q18 5 18 10V21M12 3V21M9 14h.1"/></svg>Enter the castle</button>
     </article>
+  </dialog>
+  <section id="hall" aria-label="Inside our palace" hidden>
+    <div id="room" tabindex="0" role="group" aria-label="Grand staircase. Drag to look around, pinch to zoom, or choose a view below."></div>
+    <div id="halltop">
+      <button id="outside" class="round" title="Back outside" aria-label="Back outside"><svg viewBox="0 0 24 24"><path d="M14 5L7 12L14 19M7 12H21"/></svg></button>
+      <p id="viewTitle">The Grand Staircase</p>
+      <button id="recenter" class="round" aria-label="Center view" title="Center view"><svg viewBox="0 0 24 24"><path d="M4.5 10a8 8 0 1 1 2 8M4.5 4v6h6"/></svg></button>
+    </div>
+    <button id="locket" aria-label="Discover the crystal heart"><svg viewBox="0 0 32 32"><use href="#spark"/></svg></button>
+    <nav id="patrol" aria-label="Castle tour">
+      <div id="tips">Drag to look around</div>
+      <div class="stops">
+        <button data-view="1">West wing</button>
+        <button data-view="0" aria-pressed="true">Stairs</button>
+        <button data-view="2">East wing</button>
+      </div>
+      <button class="gold" id="approach"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8C2 2 9 1 12 6C15 1 22 2 22 8C22 13 15 18 12 21Z"/></svg><span>Follow the heart</span></button>
+    </nav>
+  </section>
+  <div id="veil" aria-hidden="true"><svg><use href="#butterfly"/></svg></div>
+  <dialog id="puzzle" aria-labelledby="gameTitle">
+    <div class="casket">
+      <button class="round dismiss" aria-label="Close puzzle" id="closeGame">×</button>
+      <div class="little">A secret for Yu</div>
+      <h2 id="gameTitle">Three hearts</h2>
+      <p id="clue" role="status">Swap two neighboring jewels to line up the three pink hearts.</p>
+      <div id="jewels" aria-label="Match three hearts"></div>
+      <button id="help">Show a hint</button>
+      <div id="promise">A surprise awaits when you win.</div>
+    </div>
+  </dialog>
+  <div id="midnight" aria-live="polite" hidden>
+    <p>Happy New Year, Yu!</p>
+    <button id="finish">Skip fireworks</button>
+  </div>
+  <dialog id="reward" aria-labelledby="redTitle">
+    <div class="casket">
+      <button class="round dismiss" id="closeReward" aria-label="Close keepsake">×</button>
+      <svg class="seal"><use href="#butterfly"/></svg>
+      <h2 id="redTitle">For you, Yu</h2>
+      <p id="congrats">You found my heart.</p>
+      <div id="giftSlot"></div>
+      <button id="replay" class="gold">Watch again</button>
+      <button id="home">Back to the castle</button>
+    </div>
   </dialog>
   <noscript>Our first New Year’s Eve together. Happy New Year, my love.</noscript>
 <script>
@@ -393,6 +549,200 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
     }
   }
 
+  // A separate score for a centered palace. The show uses wall time, so a
+  // slow GPU cannot make the fireworks drift out of sync with the reveal.
+  let show = null;
+  function score() {
+    const rand = random(31122026), blooms = [], comets = [];
+    const rose = palette('#fe3586', '#ff89b9', '#fff5ee');
+    const sea = palette('#17cbde', '#6dfff8', '#ecffff');
+    const seed = Array.from({length: 124}, (_, i) => {
+      const theta = TAU * (i * .61803398875 + rand() * .012);
+      const speed = i % 4 < 2 ? .88 + rand() * .16 : .22 + .62 * rand();
+      return { x: speed * Math.cos(theta), y: speed * Math.sin(theta), a: rand(),
+        q: rand(), d: rand(), life: .75 + .25 * rand(), phi: TAU * rand() };
+    });
+
+    // Each pair is mirrored, but its second flash follows the first by a beat.
+    function pair(at, offset, height, scale, a, b, life=1.96, willow=false) {
+      for (const side of [-1,1]) {
+        const end = at + (side === 1 ? .065 : 0);
+        blooms.push({at:end, side, offset, height, scale, a, b, life, willow,
+          twist: rand() * TAU});
+        comets.push({at:end-.82, life:.82, side, offset, height, bend:.07,
+          from:.295, shade:gold, arch:false});
+      }
+    }
+    function fans(at, count, direction) {
+      for(let i=0;i<count;i++) {
+        const f=i/(count-1);
+        for (const side of [-1,1]) comets.push({
+          at:at + .084 * (direction>0 ? i : count-1-i), life:.96+.23*f, side,
+          offset:.165+.31*f, height:.395+.19*f, bend:.157-.043*f,
+          from:.302, shade:i%3===1?pink:gold, arch:true
+        });
+      }
+    }
+    fans(0,5,1);
+    pair(.93,.31,.325,.9,ice,sea);
+    pair(1.44,.211,.183,1.05,lilac,pink);
+    pair(1.96,.408,.49,.59,gold,ice,1.54);
+    pair(2.22,.337,.231,.83,rose,gold);
+    pair(2.65,.171,.274,.67,gold,rose,1.76);
+    // Golden bridges arc from the waterline and meet in a rose-colored heart.
+    for (const side of [-1,1]) {
+      for (let k=0;k<3;k++) comets.push({at:2.26+.105*k,life:1.17,side,
+        offset:.006+.013*k,height:.145+.006*k,bend:.18-.045*k,from:.39,
+        shade:k===0?rose:gold,arch:true});
+    }
+    pair(3.45,.375,.372,.88,lilac,ice,2.06,true);
+    pair(4.25,.25,.276,.79,rose,pink,1.85);
+    fans(4.84,6,-1);
+    pair(5.24,.42,.457,.65,pink,lilac,1.58);
+    pair(5.58,.294,.318,1.2,ice,lilac,2.04);
+    pair(5.91,.175,.192,.96,pink,rose,1.84);
+    pair(6.17,.407,.309,.85,lilac,ice,1.87);
+    pair(6.43,.255,.214,1.34,gold,pink,2.07,true);
+    pair(6.78,.382,.438,.89,gold,sea,1.69,true);
+    fans(6.6,6,1);
+    return {seed,blooms,comets};
+  }
+
+  function concert(now) {
+    const {seed,blooms,comets} = show;
+    const b = Math.min(h*.65,w*1.04), span = Math.min(w,h*2.13);
+    const R = Math.min(w*.202,h*.186), lake = .53*h + .395*b;
+    const center=.5*w;
+    function waterlight(x,p,alpha,r) {
+      ctx.fillStyle=p.body;
+      for(let i=0;i<22;i++) {
+        const z=seed[i], blur=(.24+.76*z.d)*r;
+        const y=lake+(.97*h-lake)*z.q*z.q;
+        const width=blur*(.12+.19*z.a);
+        ctx.globalAlpha=clamp(alpha*(1-z.q)*(.53+.46*Math.sin(now*7+z.phi)));
+        ctx.fillRect(x+r*(z.a-.5)*.75-width*.5,y,width,.75+z.a);
+      }
+    }
+    // Each plume leaves its own descending fragments and a thinning gold ribbon.
+    for (const c of comets) {
+      const u=(now-c.at)/c.life;
+      if (u<0 || u>1.57) continue;
+      const start=center+c.side*b*c.from;
+      const end=center+c.side*span*c.offset;
+      let lastX,lastY;
+      for(let i=0;i<30;i++) {
+        const f=i/30, v=u-f*.57;
+        if(v<0)break;
+        if(v>1)continue;
+        const curve=v*(1-v)*4;
+        const x=start+(end-start)*v+c.side*span*curve*(c.arch?.019:.006);
+        const y=lake+(h*c.height-lake)*v-h*c.bend*curve;
+        const alpha=(1-f)**1.45;
+        if(lastX!==undefined) {
+          ctx.strokeStyle=c.shade.body;ctx.lineWidth=(.47+alpha)*Math.min(1.55,w/390);
+          ctx.globalAlpha=alpha*.89;ctx.beginPath();ctx.moveTo(lastX,lastY);
+          ctx.lineTo(x,y);ctx.stroke();
+        }
+        if(!i) {
+          glint(c.shade.glow,x,y,18+R*.12,.94);
+          glint(gold.star,x,y,11+R*.052,1);
+        }
+        const q=seed[i];
+        const offset=R*f*(q.a-.5)*.21;
+        glint(gold.glow,x+offset,y+R*f*f*q.q*.39,2.3+q.d*3.2,alpha*(.63+.35*Math.sin(now*28+q.phi)));
+        lastX=x;lastY=y;
+      }
+    }
+
+    for(const s of blooms) {
+      const age=now-s.at, u=age/s.life;
+      if(u<0 || u>1) continue;
+      const x=center+s.side*s.offset*span, y=h*s.height, r=R*s.scale;
+      const flash=Math.exp(-age*6), fade=1-smooth((u-.39)/.61);
+      glint(s.a.glow,x,y,r*(.39+1.6*smooth(u*3)),.23*fade);
+      glint(s.b.glow,x,y,r*.58,flash);
+      glint(s.a.star,x,y,22+r*.24,flash);
+      const rotX=Math.cos(s.twist),rotY=Math.sin(s.twist);
+      const n=mobile ? (s.willow ? 78 : 56) : (s.willow ? 113 : 86);
+      // Draw contoured cascades in two color passes. One batched stroke per
+      // color avoids a canvas state change for every single burning grain.
+      for(let band=0;band<2;band++) {
+        const color=band ? s.b : s.a;
+        ctx.beginPath();
+        for(let i=0;i<n;i++) {
+          if((i%4===3)!==!!band)continue;
+          const p=seed[i], life=u/p.life;
+          if(life>=1)continue;
+          const dx=rotX*p.x-rotY*p.y, dy=rotY*p.x+rotX*p.y;
+          const fall=(s.willow?.72:.31)*(.6+.62*p.q);
+          const k=4.35+p.a, prog=1-Math.exp(-k*life);
+          const tx=x+r*(dx*prog+.03*life*life);
+          const ty=y+r*(dy*prog+fall*life*life);
+          const opacity=(1-smooth((life-.59)/.41))*(.77+.23*Math.sin(18*age+p.phi));
+          const tail=Math.max(0,life-(s.willow?.32:.17)*(.55+p.d*.46));
+          const back=1-Math.exp(-k*tail);
+          const sx=x+r*(dx*back+.03*tail*tail),sy=y+r*(dy*back+fall*tail*tail);
+          const gap=r*fall*(life-tail)**2;
+          ctx.moveTo(sx,sy);ctx.quadraticCurveTo((tx+sx)*.5, (ty+sy)*.5-gap,tx,ty);
+          const dot=(.83+p.a*1.21)*Math.min(1.24,w/360);
+          ctx.fillStyle=color.tip;ctx.globalAlpha=opacity;ctx.fillRect(tx-.5*dot,ty-.5*dot,dot,dot);
+          glint(color.glow,tx,ty,2.4+dot*2.11,opacity);
+          if(i%10===0)glint(color.star,tx,ty,10+6*p.d,opacity**4);
+          if(s.willow || i%4===0) {
+            glint(gold.glow,sx+(tx-sx)*p.a,sy+(ty-sy)*p.a+3*p.q,
+              4.5,opacity*(.46+.46*Math.sin(31*age+p.phi)));
+          }
+        }
+        ctx.globalAlpha=.67*fade;
+        ctx.lineWidth=s.willow?1.18:.91;ctx.strokeStyle=color.body;ctx.stroke();
+      }
+      waterlight(x,s.a,fade*.53+.22*flash,r);
+    }
+
+    // Parametric double heart, with a traveling shimmer along each lobe.
+    function heart(at,duration,scale,p) {
+      const dt=now-at, u=dt/duration;
+      if(u<0 || u>=1)return;
+      const room=h*.53-b*.455;
+      const cx=center, cy=room*.464;
+      const r=Math.min(.28*w,.496*room)*scale;
+      const fade=1-smooth((u-.65)/.35);
+      const spread=1-Math.exp(-8.8*u);
+      const flash=Math.exp(-dt*6.3);
+      glint(p.glow,cx,cy,1.77*r,.47*fade);
+      glint(gold.star,cx,cy,r*.86,flash);
+      const n=mobile?104:156;
+      for(let j=0;j<2;j++) {
+        const color=j?gold:p;
+        ctx.beginPath();
+        for(let i=0;i<=n;i++) {
+          const a=TAU*i/n, q=seed[i%seed.length];
+          const progress=spread*(j?.82:1)*(.99+q.d*.019);
+          const dx=Math.sin(a)**3;
+          const dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16;
+          const x=cx+r*progress*dx, y=cy+r*(progress*dy+.091*u*u);
+          const pulse=.5+.5*Math.cos(5*a-8.4*dt);
+          const alpha=fade*(.56+.19*Math.sin(dt*17+q.phi)+.25*pulse);
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          glint(color.glow,x,y,3.5+5.9*pulse,alpha);
+          ctx.fillStyle=color.tip;ctx.globalAlpha=alpha;
+          ctx.fillRect(x-1,y-1,2,2);
+          if(i%8===0)glint(color.star,x,y,9+9*pulse,alpha);
+          if(j===0){
+            glint(p.glow,x+dx*(3+7*q.a),y+dy*(3+8*q.a)+q.d*r*.28*u*u,3.4,alpha);
+            const behind=1-Math.exp(-8.8*Math.max(0,u-.1*q.q));
+            glint(gold.glow,cx+r*dx*behind,cy+r*dy*behind,3.1,alpha*.89);
+          }
+        }
+        ctx.globalAlpha=fade*(j?.48:.73);ctx.strokeStyle=color.body;ctx.lineWidth=1.15;
+        ctx.stroke();
+      }
+      waterlight(cx,p,.38*fade,r);
+    }
+    heart(3.42,2.56,1, pink);
+    heart(6.52,1.97,.97, gold);
+  }
+
   function paint() {
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
@@ -408,6 +758,10 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
       const x = a.x * w + 12 * Math.sin(a.wind + t * .33);
       const y = (.932 - .45 * q) * h;
       glint(gold.glow, x, y, a.r, .63 * Math.sin(Math.PI * q) ** 2);
+    }
+    if(show) {
+      concert(show.still ? 4.68 : (performance.now()-show.start)/1000);
+      return;
     }
     for (let i = shells.length - 1; i >= 0; i--) {
       if (t - shells[i].at > 3.65) shells.splice(i, 1);
@@ -433,11 +787,11 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
   let cycle = 0;
   function frame(now) {
     raf = 0;
-    if (!running || document.hidden) return;
+    if (!(show ? !show.still : running) || document.hidden) return;
     if (!last || now - last >= 1000 / 33) {
       if (last) t += Math.min(.1, (now - last) / 1000);
       last = now;
-      if (t >= next) {
+      if (!show && t >= next) {
         const side = cycle % 2 ? 1 : -1;
         const variant = [1, 1, 0, 2, 2, 0][cycle % 6];
         shell(t + .74, side, variant, themes[(cycle * 3 + 1) % themes.length],
@@ -453,14 +807,35 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
   function restart() {
     if (raf) cancelAnimationFrame(raf);
     raf = last = 0;
-    if (running && !document.hidden) raf = requestAnimationFrame(frame);
+    if ((show ? !show.still : running) && !document.hidden) raf = requestAnimationFrame(frame);
   }
+  window.grandFinale = () => {
+    if (show) return show.done;
+    shells.length = 0;
+    const still = reduced.matches;
+    const info = show = { ...score(), still, start:performance.now() };
+    info.done = new Promise(resolve => {
+      const end = () => {
+        if(show !== info) return;
+        clearTimeout(timer); window.endFinale = null;
+        show = null;
+        next = t + 1.3;
+        finaleUntil = -1;
+        paint(); restart();
+        resolve();
+      };
+      const timer = setTimeout(end, still ? 1200 : 8500);
+      window.endFinale = end;
+    });
+    paint(); restart();
+    return info.done;
+  };
   window.setSkyMotion = enabled => {
     running = !!enabled;
     restart();
   };
   window.celebrate = () => {
-    if (running && t < finaleUntil) return;
+    if (show || (running && t < finaleUntil)) return;
     shells.length = 0;
     if (!running) {
       shell(t - .91, -1, 0, themes[0], 1.08);
@@ -509,7 +884,7 @@ article p{margin:14px auto;font-size:clamp(18px,2.48svh,22px);line-height:1.36}
     if(paused && !matchMedia('(prefers-reduced-motion: reduce)').matches){paused=false;displayMotion()}
     window.celebrate?.();
   }
-  el('wish').onclick=()=>{letter.close();light()};
+  el('wish').onclick=()=>{letter.close();el('enter').click()};
   el('fire').onclick=light;
   const expand=el('enlarge');
   function enlarge(){

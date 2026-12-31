@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import {environment} from './atelier.js';
 import { MeshoptDecoder } from 'meshoptimizer/meshopt_decoder.module.js';
 
 const $ = id => document.getElementById(id);
@@ -10,7 +10,7 @@ const clamp = THREE.MathUtils.clamp;
 const initial = {theta:.0193, beta:.1246, zoom:1};
 let {theta,beta,zoom}=initial;
 let ready=false, active=false, spinning=false, drag=false, previousGap=0, frame, last=0;
-let scene, camera, renderer, loaded, envTexture;
+let scene, camera, renderer, loaded;
 function render(){
   frame=null;
   if(!ready||!active||document.hidden||$("letter").open)return;
@@ -75,11 +75,8 @@ async function init(){
   renderer.setClearColor(0x000000,0);
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=.81;
-  const env=new RoomEnvironment(), gen=new THREE.PMREMGenerator(renderer);
-  envTexture=gen.fromScene(env,.027, .1, 100);
-  scene.environment=envTexture.texture;
-  scene.environmentIntensity=.57;
-  env.dispose();gen.dispose();
+  scene.environment=environment();
+  scene.environmentIntensity=.65;
   scene.add(new THREE.HemisphereLight(0xfff6fc,0xffc7cc,.57));
   const key=(c,p,...xyz)=>{const l=new THREE.DirectionalLight(c,p);l.position.set(...xyz);scene.add(l)};
   key(0xffe0ba,1.89,-3,6,5); key(0xc4dfff,1.24,4,2,3); key(0xffbd74,2.15,1,3,-5);
@@ -142,3 +139,6 @@ new ResizeObserver(resize).observe(stage);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active)ask()});
 $('letter').addEventListener('close',()=>{if(active)ask()});
 init().catch(err=>{console.warn('The WebGL view could not start.',err);unavailable()});
+
+import {setupTour} from './tour.js';
+setupTour();

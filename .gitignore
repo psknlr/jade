@@ -3,3 +3,8 @@ blender/out/
 __pycache__/
 *.blend1
 .DS_Store
+
+*.secret
+.env*
+/invites/
+Paris-Yu.txt

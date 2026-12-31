@@ -199,6 +199,200 @@
     }
   }
 
+  // A separate score for a centered palace. The show uses wall time, so a
+  // slow GPU cannot make the fireworks drift out of sync with the reveal.
+  let show = null;
+  function score() {
+    const rand = random(31122026), blooms = [], comets = [];
+    const rose = palette('#fe3586', '#ff89b9', '#fff5ee');
+    const sea = palette('#17cbde', '#6dfff8', '#ecffff');
+    const seed = Array.from({length: 124}, (_, i) => {
+      const theta = TAU * (i * .61803398875 + rand() * .012);
+      const speed = i % 4 < 2 ? .88 + rand() * .16 : .22 + .62 * rand();
+      return { x: speed * Math.cos(theta), y: speed * Math.sin(theta), a: rand(),
+        q: rand(), d: rand(), life: .75 + .25 * rand(), phi: TAU * rand() };
+    });
+
+    // Each pair is mirrored, but its second flash follows the first by a beat.
+    function pair(at, offset, height, scale, a, b, life=1.96, willow=false) {
+      for (const side of [-1,1]) {
+        const end = at + (side === 1 ? .065 : 0);
+        blooms.push({at:end, side, offset, height, scale, a, b, life, willow,
+          twist: rand() * TAU});
+        comets.push({at:end-.82, life:.82, side, offset, height, bend:.07,
+          from:.295, shade:gold, arch:false});
+      }
+    }
+    function fans(at, count, direction) {
+      for(let i=0;i<count;i++) {
+        const f=i/(count-1);
+        for (const side of [-1,1]) comets.push({
+          at:at + .084 * (direction>0 ? i : count-1-i), life:.96+.23*f, side,
+          offset:.165+.31*f, height:.395+.19*f, bend:.157-.043*f,
+          from:.302, shade:i%3===1?pink:gold, arch:true
+        });
+      }
+    }
+    fans(0,5,1);
+    pair(.93,.31,.325,.9,ice,sea);
+    pair(1.44,.211,.183,1.05,lilac,pink);
+    pair(1.96,.408,.49,.59,gold,ice,1.54);
+    pair(2.22,.337,.231,.83,rose,gold);
+    pair(2.65,.171,.274,.67,gold,rose,1.76);
+    // Golden bridges arc from the waterline and meet in a rose-colored heart.
+    for (const side of [-1,1]) {
+      for (let k=0;k<3;k++) comets.push({at:2.26+.105*k,life:1.17,side,
+        offset:.006+.013*k,height:.145+.006*k,bend:.18-.045*k,from:.39,
+        shade:k===0?rose:gold,arch:true});
+    }
+    pair(3.45,.375,.372,.88,lilac,ice,2.06,true);
+    pair(4.25,.25,.276,.79,rose,pink,1.85);
+    fans(4.84,6,-1);
+    pair(5.24,.42,.457,.65,pink,lilac,1.58);
+    pair(5.58,.294,.318,1.2,ice,lilac,2.04);
+    pair(5.91,.175,.192,.96,pink,rose,1.84);
+    pair(6.17,.407,.309,.85,lilac,ice,1.87);
+    pair(6.43,.255,.214,1.34,gold,pink,2.07,true);
+    pair(6.78,.382,.438,.89,gold,sea,1.69,true);
+    fans(6.6,6,1);
+    return {seed,blooms,comets};
+  }
+
+  function concert(now) {
+    const {seed,blooms,comets} = show;
+    const b = Math.min(h*.65,w*1.04), span = Math.min(w,h*2.13);
+    const R = Math.min(w*.202,h*.186), lake = .53*h + .395*b;
+    const center=.5*w;
+    function waterlight(x,p,alpha,r) {
+      ctx.fillStyle=p.body;
+      for(let i=0;i<22;i++) {
+        const z=seed[i], blur=(.24+.76*z.d)*r;
+        const y=lake+(.97*h-lake)*z.q*z.q;
+        const width=blur*(.12+.19*z.a);
+        ctx.globalAlpha=clamp(alpha*(1-z.q)*(.53+.46*Math.sin(now*7+z.phi)));
+        ctx.fillRect(x+r*(z.a-.5)*.75-width*.5,y,width,.75+z.a);
+      }
+    }
+    // Each plume leaves its own descending fragments and a thinning gold ribbon.
+    for (const c of comets) {
+      const u=(now-c.at)/c.life;
+      if (u<0 || u>1.57) continue;
+      const start=center+c.side*b*c.from;
+      const end=center+c.side*span*c.offset;
+      let lastX,lastY;
+      for(let i=0;i<30;i++) {
+        const f=i/30, v=u-f*.57;
+        if(v<0)break;
+        if(v>1)continue;
+        const curve=v*(1-v)*4;
+        const x=start+(end-start)*v+c.side*span*curve*(c.arch?.019:.006);
+        const y=lake+(h*c.height-lake)*v-h*c.bend*curve;
+        const alpha=(1-f)**1.45;
+        if(lastX!==undefined) {
+          ctx.strokeStyle=c.shade.body;ctx.lineWidth=(.47+alpha)*Math.min(1.55,w/390);
+          ctx.globalAlpha=alpha*.89;ctx.beginPath();ctx.moveTo(lastX,lastY);
+          ctx.lineTo(x,y);ctx.stroke();
+        }
+        if(!i) {
+          glint(c.shade.glow,x,y,18+R*.12,.94);
+          glint(gold.star,x,y,11+R*.052,1);
+        }
+        const q=seed[i];
+        const offset=R*f*(q.a-.5)*.21;
+        glint(gold.glow,x+offset,y+R*f*f*q.q*.39,2.3+q.d*3.2,alpha*(.63+.35*Math.sin(now*28+q.phi)));
+        lastX=x;lastY=y;
+      }
+    }
+
+    for(const s of blooms) {
+      const age=now-s.at, u=age/s.life;
+      if(u<0 || u>1) continue;
+      const x=center+s.side*s.offset*span, y=h*s.height, r=R*s.scale;
+      const flash=Math.exp(-age*6), fade=1-smooth((u-.39)/.61);
+      glint(s.a.glow,x,y,r*(.39+1.6*smooth(u*3)),.23*fade);
+      glint(s.b.glow,x,y,r*.58,flash);
+      glint(s.a.star,x,y,22+r*.24,flash);
+      const rotX=Math.cos(s.twist),rotY=Math.sin(s.twist);
+      const n=mobile ? (s.willow ? 78 : 56) : (s.willow ? 113 : 86);
+      // Draw contoured cascades in two color passes. One batched stroke per
+      // color avoids a canvas state change for every single burning grain.
+      for(let band=0;band<2;band++) {
+        const color=band ? s.b : s.a;
+        ctx.beginPath();
+        for(let i=0;i<n;i++) {
+          if((i%4===3)!==!!band)continue;
+          const p=seed[i], life=u/p.life;
+          if(life>=1)continue;
+          const dx=rotX*p.x-rotY*p.y, dy=rotY*p.x+rotX*p.y;
+          const fall=(s.willow?.72:.31)*(.6+.62*p.q);
+          const k=4.35+p.a, prog=1-Math.exp(-k*life);
+          const tx=x+r*(dx*prog+.03*life*life);
+          const ty=y+r*(dy*prog+fall*life*life);
+          const opacity=(1-smooth((life-.59)/.41))*(.77+.23*Math.sin(18*age+p.phi));
+          const tail=Math.max(0,life-(s.willow?.32:.17)*(.55+p.d*.46));
+          const back=1-Math.exp(-k*tail);
+          const sx=x+r*(dx*back+.03*tail*tail),sy=y+r*(dy*back+fall*tail*tail);
+          const gap=r*fall*(life-tail)**2;
+          ctx.moveTo(sx,sy);ctx.quadraticCurveTo((tx+sx)*.5, (ty+sy)*.5-gap,tx,ty);
+          const dot=(.83+p.a*1.21)*Math.min(1.24,w/360);
+          ctx.fillStyle=color.tip;ctx.globalAlpha=opacity;ctx.fillRect(tx-.5*dot,ty-.5*dot,dot,dot);
+          glint(color.glow,tx,ty,2.4+dot*2.11,opacity);
+          if(i%10===0)glint(color.star,tx,ty,10+6*p.d,opacity**4);
+          if(s.willow || i%4===0) {
+            glint(gold.glow,sx+(tx-sx)*p.a,sy+(ty-sy)*p.a+3*p.q,
+              4.5,opacity*(.46+.46*Math.sin(31*age+p.phi)));
+          }
+        }
+        ctx.globalAlpha=.67*fade;
+        ctx.lineWidth=s.willow?1.18:.91;ctx.strokeStyle=color.body;ctx.stroke();
+      }
+      waterlight(x,s.a,fade*.53+.22*flash,r);
+    }
+
+    // Parametric double heart, with a traveling shimmer along each lobe.
+    function heart(at,duration,scale,p) {
+      const dt=now-at, u=dt/duration;
+      if(u<0 || u>=1)return;
+      const room=h*.53-b*.455;
+      const cx=center, cy=room*.464;
+      const r=Math.min(.28*w,.496*room)*scale;
+      const fade=1-smooth((u-.65)/.35);
+      const spread=1-Math.exp(-8.8*u);
+      const flash=Math.exp(-dt*6.3);
+      glint(p.glow,cx,cy,1.77*r,.47*fade);
+      glint(gold.star,cx,cy,r*.86,flash);
+      const n=mobile?104:156;
+      for(let j=0;j<2;j++) {
+        const color=j?gold:p;
+        ctx.beginPath();
+        for(let i=0;i<=n;i++) {
+          const a=TAU*i/n, q=seed[i%seed.length];
+          const progress=spread*(j?.82:1)*(.99+q.d*.019);
+          const dx=Math.sin(a)**3;
+          const dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16;
+          const x=cx+r*progress*dx, y=cy+r*(progress*dy+.091*u*u);
+          const pulse=.5+.5*Math.cos(5*a-8.4*dt);
+          const alpha=fade*(.56+.19*Math.sin(dt*17+q.phi)+.25*pulse);
+          if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          glint(color.glow,x,y,3.5+5.9*pulse,alpha);
+          ctx.fillStyle=color.tip;ctx.globalAlpha=alpha;
+          ctx.fillRect(x-1,y-1,2,2);
+          if(i%8===0)glint(color.star,x,y,9+9*pulse,alpha);
+          if(j===0){
+            glint(p.glow,x+dx*(3+7*q.a),y+dy*(3+8*q.a)+q.d*r*.28*u*u,3.4,alpha);
+            const behind=1-Math.exp(-8.8*Math.max(0,u-.1*q.q));
+            glint(gold.glow,cx+r*dx*behind,cy+r*dy*behind,3.1,alpha*.89);
+          }
+        }
+        ctx.globalAlpha=fade*(j?.48:.73);ctx.strokeStyle=color.body;ctx.lineWidth=1.15;
+        ctx.stroke();
+      }
+      waterlight(cx,p,.38*fade,r);
+    }
+    heart(3.42,2.56,1, pink);
+    heart(6.52,1.97,.97, gold);
+  }
+
   function paint() {
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
@@ -214,6 +408,10 @@
       const x = a.x * w + 12 * Math.sin(a.wind + t * .33);
       const y = (.932 - .45 * q) * h;
       glint(gold.glow, x, y, a.r, .63 * Math.sin(Math.PI * q) ** 2);
+    }
+    if(show) {
+      concert(show.still ? 4.68 : (performance.now()-show.start)/1000);
+      return;
     }
     for (let i = shells.length - 1; i >= 0; i--) {
       if (t - shells[i].at > 3.65) shells.splice(i, 1);
@@ -239,11 +437,11 @@
   let cycle = 0;
   function frame(now) {
     raf = 0;
-    if (!running || document.hidden) return;
+    if (!(show ? !show.still : running) || document.hidden) return;
     if (!last || now - last >= 1000 / 33) {
       if (last) t += Math.min(.1, (now - last) / 1000);
       last = now;
-      if (t >= next) {
+      if (!show && t >= next) {
         const side = cycle % 2 ? 1 : -1;
         const variant = [1, 1, 0, 2, 2, 0][cycle % 6];
         shell(t + .74, side, variant, themes[(cycle * 3 + 1) % themes.length],
@@ -259,14 +457,35 @@
   function restart() {
     if (raf) cancelAnimationFrame(raf);
     raf = last = 0;
-    if (running && !document.hidden) raf = requestAnimationFrame(frame);
+    if ((show ? !show.still : running) && !document.hidden) raf = requestAnimationFrame(frame);
   }
+  window.grandFinale = () => {
+    if (show) return show.done;
+    shells.length = 0;
+    const still = reduced.matches;
+    const info = show = { ...score(), still, start:performance.now() };
+    info.done = new Promise(resolve => {
+      const end = () => {
+        if(show !== info) return;
+        clearTimeout(timer); window.endFinale = null;
+        show = null;
+        next = t + 1.3;
+        finaleUntil = -1;
+        paint(); restart();
+        resolve();
+      };
+      const timer = setTimeout(end, still ? 1200 : 8500);
+      window.endFinale = end;
+    });
+    paint(); restart();
+    return info.done;
+  };
   window.setSkyMotion = enabled => {
     running = !!enabled;
     restart();
   };
   window.celebrate = () => {
-    if (running && t < finaleUntil) return;
+    if (show || (running && t < finaleUntil)) return;
     shells.length = 0;
     if (!running) {
       shell(t - .91, -1, 0, themes[0], 1.08);

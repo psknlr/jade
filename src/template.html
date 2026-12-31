@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090922">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Our First New Year’s Eve · To Yu宝宝">
+  <meta property="og:description" content="From south to north, a castle full of wishes. A letter from Paris.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jade.impf.ai/">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="description" content="To Yu宝宝 · Our first New Year’s Eve together, beneath a sky full of wishes.">
   <title>Our First New Year’s Eve · To Yu宝宝</title>
@@ -14,7 +19,7 @@
   <link rel="stylesheet" href="./night.css">
   <script defer src="./sky.js"></script>
   <script defer src="./letter.js"></script>
-  <script type="module" src="./orbit.js"></script>
+  <script type="module" src="./orbit.js?v=2027.2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,10 +53,14 @@
       <h1 id="title"><span>Our First</span> <em>New Year’s Eve</em></h1>
       <div class="flourish" aria-hidden="true"><i></i><svg><use href="#spark"/></svg><i></i></div>
       <p class="verse">Of all the places to be at midnight,<br>my favorite is beside you.</p>
-      <button id="read" class="gold">
+      <div class="invitation"><button id="read" class="gold">
         <svg viewBox="0 0 28 22" aria-hidden="true"><rect x="1" y="2" width="26" height="18" rx="2"/><path d="m2 4 9 7m6 0 9-7M2 19l8-7m8 0 8 7"/><path fill="currentColor" stroke="none" d="M14 9.4C11.6 6.3 7.3 10.3 14 15C20.7 10.3 16.4 6.3 14 9.4"/></svg>
         Open my letter
       </button>
+      <button id="enter" class="entrance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21V10Q5 5 12 2Q19 5 19 10V21M8 21V10Q8 7 12 5.5Q16 7 16 10V21M12 6V21M9.8 14h.1M14.1 14h.1"/></svg>
+        Enter castle
+      </button></div>
     </section>
     <section class="display" aria-label="Violet jade and ocean glass castle">
       <div class="pool" aria-hidden="true"></div>
@@ -81,12 +90,57 @@
       <button id="close" aria-label="Close letter"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
       <svg class="seal" aria-hidden="true"><use href="#butterfly"/></svg>
       <h2 id="dear">To Yu<span class="bao" lang="zh-Hans">宝宝</span>,</h2>
-      <p>I made you a little castle for our first New Year’s Eve. I put a light in every window so you could always find your way back to this night.</p>
-      <p>When the clock strikes twelve, I know I’ll want to look at you first. The fireworks can wait a second.</p>
-      <p>Here’s to more midnights together, and all the ordinary mornings in between.</p>
-      <p class="sign">Happy New Year, my love.</p>
-      <button class="gold" id="wish"><svg><use href="#burst"/></svg>Light the sky</button>
+      <p class="ink">From south to north, our paths crossed.<br>On the banks of the Huangpu River,<br>we fell in love.</p>
+      <p class="ink">As we welcome our first New Year together, I have just one wish.<br>May this love last forever.</p>
+      <p class="vows" lang="zh-Hans">从南到北，浦江相爱，唯愿心意永恒</p>
+      <p class="sign">Yours always,<br><strong>Paris</strong></p>
+      <button class="gold" id="wish"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V10Q6 5 12 3Q18 5 18 10V21M12 3V21M9 14h.1"/></svg>Enter the castle</button>
     </article>
+  </dialog>
+  <section id="hall" aria-label="Inside our palace" hidden>
+    <div id="room" tabindex="0" role="group" aria-label="Grand staircase. Drag to look around, pinch to zoom, or choose a view below."></div>
+    <div id="halltop">
+      <button id="outside" class="round" title="Back outside" aria-label="Back outside"><svg viewBox="0 0 24 24"><path d="M14 5L7 12L14 19M7 12H21"/></svg></button>
+      <p id="viewTitle">The Grand Staircase</p>
+      <button id="recenter" class="round" aria-label="Center view" title="Center view"><svg viewBox="0 0 24 24"><path d="M4.5 10a8 8 0 1 1 2 8M4.5 4v6h6"/></svg></button>
+    </div>
+    <button id="locket" aria-label="Discover the crystal heart"><svg viewBox="0 0 32 32"><use href="#spark"/></svg></button>
+    <nav id="patrol" aria-label="Castle tour">
+      <div id="tips">Drag to look around</div>
+      <div class="stops">
+        <button data-view="1">West wing</button>
+        <button data-view="0" aria-pressed="true">Stairs</button>
+        <button data-view="2">East wing</button>
+      </div>
+      <button class="gold" id="approach"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 13 2 8C2 2 9 1 12 6C15 1 22 2 22 8C22 13 15 18 12 21Z"/></svg><span>Follow the heart</span></button>
+    </nav>
+  </section>
+  <div id="veil" aria-hidden="true"><svg><use href="#butterfly"/></svg></div>
+  <dialog id="puzzle" aria-labelledby="gameTitle">
+    <div class="casket">
+      <button class="round dismiss" aria-label="Close puzzle" id="closeGame">×</button>
+      <div class="little">A secret for Yu</div>
+      <h2 id="gameTitle">Three hearts</h2>
+      <p id="clue" role="status">Swap two neighboring jewels to line up the three pink hearts.</p>
+      <div id="jewels" aria-label="Match three hearts"></div>
+      <button id="help">Show a hint</button>
+      <div id="promise">A surprise awaits when you win.</div>
+    </div>
+  </dialog>
+  <div id="midnight" aria-live="polite" hidden>
+    <p>Happy New Year, Yu!</p>
+    <button id="finish">Skip fireworks</button>
+  </div>
+  <dialog id="reward" aria-labelledby="redTitle">
+    <div class="casket">
+      <button class="round dismiss" id="closeReward" aria-label="Close keepsake">×</button>
+      <svg class="seal"><use href="#butterfly"/></svg>
+      <h2 id="redTitle">For you, Yu</h2>
+      <p id="congrats">You found my heart.</p>
+      <div id="giftSlot"></div>
+      <button id="replay" class="gold">Watch again</button>
+      <button id="home">Back to the castle</button>
+    </div>
   </dialog>
   <noscript>Our first New Year’s Eve together. Happy New Year, my love.</noscript>
 </body>

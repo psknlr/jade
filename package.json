@@ -6,6 +6,12 @@
     "build": "node src/inline.mjs && esbuild src/orbit.js --bundle --minify --format=esm --target=es2020 --outfile=docs/orbit.js",
     "dev": "python3 -m http.server 8080 --directory docs"
   },
-  "dependencies": { "three": "0.179.1", "meshoptimizer": "0.23.0" },
-  "devDependencies": { "esbuild": "0.25.9" }
+  "dependencies": {
+    "three": "0.179.1",
+    "meshoptimizer": "0.23.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9"
+  }
 }

@@ -17,7 +17,7 @@
     if(paused && !matchMedia('(prefers-reduced-motion: reduce)').matches){paused=false;displayMotion()}
     window.celebrate?.();
   }
-  el('wish').onclick=()=>{letter.close();light()};
+  el('wish').onclick=()=>{letter.close();el('enter').click()};
   el('fire').onclick=light;
   const expand=el('enlarge');
   function enlarge(){
