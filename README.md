@@ -5,6 +5,8 @@ December 31, 2026 · January 1, 2027
 
 [Visit the castle](https://jade.impf.ai/)
 
+![To Yu • the live castle at midnight](preview.jpg)
+
 This keepsake opens with a transparent Cycles render. Drag the castle to switch to the interactive seven-spire model. The small butterfly, gilded scales, lavender jade, roses and the cresting waves are all part of the sculpture. Open the handwritten letter signed Paris, then choose **Enter the castle**. The hall contains a second, pink seven-tower sculpture with fantasy souvenir notes, a rose-cut heart and 29 flowers.
 
 ![The grand staircase](docs/hall.webp)
