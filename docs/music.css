@@ -1,0 +1,18 @@
+button.music{color:#ffdda8;flex-shrink:0;box-shadow:inset 0 0 15px #f5d5a609}
+button.music svg{width:22px;height:22px;stroke:currentColor;overflow:visible}
+.music .quiet{filter:drop-shadow(0 1px 1px #1d122f)}
+.music[aria-pressed=true] .quiet{display:none}
+.music[data-sound=playing]{border-color:#f4c687be;color:#ffe1ac;background:linear-gradient(135deg,#57334f9c,#1b1236d4);box-shadow:inset 0 0 16px #e6ac7714,0 0 15px #eda86a2c}
+.music[data-sound=playing] svg{animation:music-breath 3s ease-in-out infinite}
+.music[data-sound=loading] svg{animation:music-breath .85s ease-in-out infinite}
+@keyframes music-breath{0%,100%{filter:drop-shadow(0 0 1px #f1b55c33)}50%{filter:drop-shadow(0 0 4px #ffd194)}}
+body>.music{display:none}
+body.enlarged>.music,#hall>.music,#midnight>.music{display:inline-flex;position:fixed;z-index:10;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:4vw}
+#hall>.music{top:calc(max(3.3svh,env(safe-area-inset-top) + 10px) + 52px);right:max(4vw,14px);background-color:#190d2fbd}
+#midnight>.music{left:4vw;right:auto}
+dialog .music{width:38px;height:38px;position:absolute;left:14px;top:14px;background:transparent;border:0;box-shadow:none;z-index:3}
+#letter .music{top:22px;left:21px;color:#834432}
+#letter .music .quiet{filter:none}
+#letter .music:focus-visible{outline-color:#946149}
+@media(max-width:355px){.top-actions{gap:5px}.top-actions .round{height:35px;width:35px}.year{gap:6px;font-size:14px}}
+@media(max-height:530px) and (orientation:landscape){#hall>.music{top:calc(max(3.3svh,env(safe-area-inset-top) + 10px) + 47px)}}

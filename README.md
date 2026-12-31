@@ -11,6 +11,12 @@ This keepsake opens with a transparent Cycles render. Drag the castle to switch 
 
 ![The grand staircase](docs/hall.webp)
 
+## Midnight on the Huangpu
+
+[Listen to the original instrumental score](docs/river-waltz.mp3). Tap or drag once to begin. The musical note toggles sound in every scene, including the letter and the game. Music pauses on a hidden tab and remembers a deliberate mute on the device. The sky controls are independent.
+
+The 76-second score opens on piano, brings in chamber strings for the hall and a lighter motif for the puzzle, then plays an orchestral coda with the final fireworks. The reduced-motion ending keeps the quiet theme. To edit the cue points or controls, change `docs/music.js` or `docs/music.css` and run `node src/inline.mjs`.
+
 ## A walk through the castle
 
 - Choose **Stairs**, **West wing** or **East wing**. Drag or use the arrow keys to look around. Pinch or scroll to zoom.
